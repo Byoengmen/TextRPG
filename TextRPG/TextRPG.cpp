@@ -1,7 +1,15 @@
 ﻿#include "pch.h"
-#include <iostream>
-
+#include "MainGame.h"
+#include "Define.h"
 int main()
 {
-    std::cout << "Hello World!\n";
+#ifdef _DEBUG
+    _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+#endif 
+
+    CMainGame::GetInstance()->Run();
+
+    CMainGame::DestroyInstance();
+
+    return 0;
 }
