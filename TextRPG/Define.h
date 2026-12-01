@@ -2,6 +2,14 @@
 
 #define		PURE	= 0
 
+enum RESULT
+{
+	SUCCESS,
+	ERORR_1,
+	ERORR_2,
+	ERORR_3,
+};
+
 enum Scene_ID
 {
 	SC_TITLE,
@@ -21,6 +29,14 @@ enum Object_ID
 
 	OBJ_END
 };
+
+typedef struct tagINFO
+{
+	char* pName;
+	float fHp;
+	float fMaxHp;
+	float fAtk;
+}INFO;
 
 template <typename T>
 void SafeDelete(T& p)

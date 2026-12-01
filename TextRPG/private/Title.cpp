@@ -2,6 +2,7 @@
 #include "Title.h"
 #include "MainGame.h"
 #include "SceneManager.h"
+#include "InputManager.h"
 
 CTitle::CTitle()
 {
@@ -9,6 +10,7 @@ CTitle::CTitle()
 
 CTitle::~CTitle()
 {
+	Release();
 }
 
 void CTitle::Initialize()
@@ -21,27 +23,35 @@ void CTitle::Update()
 
 void CTitle::Render()
 {
-	int	iInput(0);
 	while (true)
 	{
 		system("cls");
 
-		cout << "Text RPG\n\n";
-
+		cout << "┌────────┐\n";
+		cout << "│Text RPG│\n";
+		cout << "└────────┘\n\n";
 		cout << "[1] New Game\n";
 		cout << "[2] Load Game\n";
 		cout << "[3] Exit\n\n";
 
 		cout << "INPUT : ";
-		cin >> iInput;
+		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == false)
+		{
+			cout << "Enter numbers only.\n";
+			system("pause > nul");
+			continue;
+		}
 
-		switch (iInput)
+		switch (m_iInput)
 		{
 		case 1:
 			CSceneManager::GetInstance()->ChangeScene(SC_CREATEPLAYER);
 			return;
 
 		case 2:
+			// 저장파일 읽고
+			// true -> 불러오고 SC_MENU
+			// false -> continue.
 			break;
 
 		case 3:
@@ -49,8 +59,8 @@ void CTitle::Render()
 			return;
 
 		default:
-			cout << "Please enter it again\n";
-			system("pause");
+			cout << "Please enter again.\n";
+			system("pause > nul");
 			continue;
 		}
 	}

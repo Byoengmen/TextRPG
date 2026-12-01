@@ -1,4 +1,4 @@
-﻿#pragma once
+﻿	#pragma once
 #include "Singleton.h"
 #include "Define.h"
 class CScene;
@@ -24,4 +24,3 @@ private:
 	Scene_ID	m_eID;
 	CScene*		m_pScene;
 };
-

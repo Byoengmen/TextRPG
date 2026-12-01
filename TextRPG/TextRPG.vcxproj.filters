@@ -40,6 +40,12 @@
     <Filter Include="01. Scene\01. Title">
       <UniqueIdentifier>{67bae0e0-a412-4285-ac2b-cb596505fdff}</UniqueIdentifier>
     </Filter>
+    <Filter Include="97. Design\01. Manager\03. InputManager">
+      <UniqueIdentifier>{b1751443-a286-4aeb-8ba4-07f73fd690b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01. Scene\02. CreatePlayer">
+      <UniqueIdentifier>{a9b003be-ac83-4dbc-bce5-cb3e7b57db30}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TextRPG.cpp">
@@ -59,6 +65,9 @@
     </ClCompile>
     <ClCompile Include="private\Title.cpp">
       <Filter>01. Scene\01. Title</Filter>
+    </ClCompile>
+    <ClCompile Include="private\CreatePlayer.cpp">
+      <Filter>01. Scene\02. CreatePlayer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -85,6 +94,12 @@
     </ClInclude>
     <ClInclude Include="private\Singleton.h">
       <Filter>97. Design\00. Singleton</Filter>
+    </ClInclude>
+    <ClInclude Include="public\InputManager.h">
+      <Filter>97. Design\01. Manager\03. InputManager</Filter>
+    </ClInclude>
+    <ClInclude Include="public\CreatePlayer.h">
+      <Filter>01. Scene\02. CreatePlayer</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -152,6 +152,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="private\CreatePlayer.cpp" />
     <ClCompile Include="private\MainGame.cpp" />
     <ClCompile Include="private\Scene.cpp" />
     <ClCompile Include="private\SceneManager.cpp" />
@@ -163,6 +164,8 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="private\AbstractFactory.h" />
     <ClInclude Include="private\Singleton.h" />
+    <ClInclude Include="public\CreatePlayer.h" />
+    <ClInclude Include="public\InputManager.h" />
     <ClInclude Include="public\MainGame.h" />
     <ClInclude Include="public\Scene.h" />
     <ClInclude Include="public\SceneManager.h" />

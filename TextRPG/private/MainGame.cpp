@@ -1,8 +1,9 @@
 ﻿#include "pch.h"
 #include "MainGame.h"
 #include "SceneManager.h"
+#include "InputManager.h"
 
-CMainGame::CMainGame() : m_bQuit(false)	
+CMainGame::CMainGame() : m_bQuit(false)
 {}
 
 CMainGame::~CMainGame() { Release(); }
@@ -45,4 +46,5 @@ void CMainGame::Render()
 void CMainGame::Release()
 {
 	CSceneManager::DestroyInstance();
+	CInputManager::DestroyInstance();
 }

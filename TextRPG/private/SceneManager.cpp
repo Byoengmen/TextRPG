@@ -1,8 +1,9 @@
 ﻿#include "pch.h"
 #include "SceneManager.h"
 #include "Scene.h"
-#include "Title.h"
 #include "AbstractFactory.h"
+#include "Title.h"
+#include "CreatePlayer.h"
 
 CSceneManager::CSceneManager() : m_eID(SC_END), m_pScene(nullptr)
 {
@@ -31,7 +32,7 @@ void CSceneManager::Initialize()
 		break;
 
 	case SC_CREATEPLAYER:
-		//m_pScene = CAbstractFactory<CCreatePlayer>::Create_Scene();
+		m_pScene = CAbstractFactory<CCreatePlayer>::Create_Scene();
 		break;
 
 	case SC_CREATEMONSTER:
@@ -50,10 +51,8 @@ void CSceneManager::Initialize()
 		//m_pScene = CAbstractFactory<CShop>::Create_Scene();
 		break;
 
-
 	default:
 		break;
-
 	}
 }
 
