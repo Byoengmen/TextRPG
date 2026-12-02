@@ -14,8 +14,8 @@ enum Scene_ID
 {
 	SC_TITLE,
 	SC_CREATEPLAYER,
-	SC_CREATEMONSTER,
 	SC_MENU,
+	SC_CREATEMONSTER,
 	SC_FIGHT,
 	SC_SHOP,
 
@@ -32,7 +32,7 @@ enum Object_ID
 
 typedef struct tagINFO
 {
-	char* pName;
+	char  szName[32];
 	float fHp;
 	float fMaxHp;
 	float fAtk;
@@ -47,3 +47,16 @@ void SafeDelete(T& p)
 		p = nullptr;
 	}
 }
+
+struct tagDelete
+{
+	template<typename T>
+	void	operator()(T& p)
+	{
+		if (p)
+		{
+			delete p;
+			p = nullptr;
+		}
+	}
+};

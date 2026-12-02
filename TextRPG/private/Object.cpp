@@ -11,6 +11,11 @@ const INFO* const CObject::GetInfo()
 	return &m_tInfo;
 }
 
+void CObject::SetName(char* pName)
+{
+	strcpy_s(m_tInfo.szName, sizeof(m_tInfo.szName), pName);
+}
+
 void CObject::Attack(CObject* pTarget)
 {
 	pTarget->SetDamage(m_tInfo.fAtk);

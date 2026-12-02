@@ -27,15 +27,15 @@ void CTitle::Render()
 	{
 		system("cls");
 
-		cout << "┌────────┐\n";
-		cout << "│Text RPG│\n";
-		cout << "└────────┘\n\n";
+		cout << "┌─────────┐\n";
+		cout << "│ Text RPG│\n";
+		cout << "└─────────┘\n\n";
 		cout << "[1] New Game\n";
 		cout << "[2] Load Game\n";
 		cout << "[3] Exit\n\n";
 
 		cout << "INPUT : ";
-		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == false)
+		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ERORR_1)
 		{
 			cout << "Enter numbers only.\n";
 			system("pause > nul");

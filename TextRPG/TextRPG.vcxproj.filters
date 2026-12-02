@@ -46,6 +46,18 @@
     <Filter Include="01. Scene\02. CreatePlayer">
       <UniqueIdentifier>{a9b003be-ac83-4dbc-bce5-cb3e7b57db30}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. Object\00. Object">
+      <UniqueIdentifier>{02f94ce4-46c4-4c16-9cc1-ab5206df816a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. Object\01. Player">
+      <UniqueIdentifier>{8220a9b1-4721-492b-a10f-0f16bcb72503}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. Object\02. Monster">
+      <UniqueIdentifier>{c23cba85-65cd-4e05-944b-e9cb3e450ce5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01. Scene\03. Menu">
+      <UniqueIdentifier>{b74719fe-4cac-4ae9-90a2-c1ae290a9a11}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TextRPG.cpp">
@@ -68,6 +80,18 @@
     </ClCompile>
     <ClCompile Include="private\CreatePlayer.cpp">
       <Filter>01. Scene\02. CreatePlayer</Filter>
+    </ClCompile>
+    <ClCompile Include="private\Object.cpp">
+      <Filter>02. Object\00. Object</Filter>
+    </ClCompile>
+    <ClCompile Include="private\Player.cpp">
+      <Filter>02. Object\01. Player</Filter>
+    </ClCompile>
+    <ClCompile Include="private\ObjectManager.cpp">
+      <Filter>97. Design\01. Manager\01. ObjectManager</Filter>
+    </ClCompile>
+    <ClCompile Include="private\Menu.cpp">
+      <Filter>01. Scene\03. Menu</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -100,6 +124,18 @@
     </ClInclude>
     <ClInclude Include="public\CreatePlayer.h">
       <Filter>01. Scene\02. CreatePlayer</Filter>
+    </ClInclude>
+    <ClInclude Include="public\Object.h">
+      <Filter>02. Object\00. Object</Filter>
+    </ClInclude>
+    <ClInclude Include="public\Player.h">
+      <Filter>02. Object\01. Player</Filter>
+    </ClInclude>
+    <ClInclude Include="public\ObjectManager.h">
+      <Filter>97. Design\01. Manager\01. ObjectManager</Filter>
+    </ClInclude>
+    <ClInclude Include="public\Menu.h">
+      <Filter>01. Scene\03. Menu</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

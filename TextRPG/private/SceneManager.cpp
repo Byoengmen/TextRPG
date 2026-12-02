@@ -4,6 +4,7 @@
 #include "AbstractFactory.h"
 #include "Title.h"
 #include "CreatePlayer.h"
+#include "Menu.h"
 
 CSceneManager::CSceneManager() : m_eID(SC_END), m_pScene(nullptr)
 {
@@ -35,12 +36,12 @@ void CSceneManager::Initialize()
 		m_pScene = CAbstractFactory<CCreatePlayer>::Create_Scene();
 		break;
 
-	case SC_CREATEMONSTER:
-		//m_pScene = CAbstractFactory<CCreateMonster>::Create_Scene();
+	case SC_MENU:
+		m_pScene = CAbstractFactory<CMenu>::Create_Scene();
 		break;
 
-	case SC_MENU:
-		//m_pScene = CAbstractFactory<CMenu>::Create_Scene();
+	case SC_CREATEMONSTER:
+		//m_pScene = CAbstractFactory<CCreateMonster>::Create_Scene();
 		break;
 
 	case SC_FIGHT:

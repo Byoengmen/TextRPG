@@ -15,13 +15,17 @@ public:
 	const INFO* const GetInfo();
 
 public:
+	void	SetName(char* pName);
+	void	SetDamage(float fAtk);
+
+public:
+	void	Attack(CObject* pTarget);
+
+public:
 	virtual	void	Initialize()	PURE;
 	virtual	void	Update()		PURE;
 	virtual	void	Render()		PURE;
 	virtual	void	Release()		PURE;
-
-public:
-	void	Attack(CObject* pTarget);
-	void	SetDamage(float fAtk);
+	virtual	void	ShowInfo()		PURE;
 };
 

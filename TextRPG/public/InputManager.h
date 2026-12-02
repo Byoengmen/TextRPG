@@ -13,16 +13,16 @@ private:
 	virtual ~CInputManager() = default;
 
 public:
-	static	bool	TryInputNum(int&	rhsNum)
+	static	int	TryInputNum(int&	rhsNum)
 	{
 		cin >> rhsNum;
 		if (cin.fail())
 		{
 			cin.clear();
 			cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-			return false;
+			return ERORR_1;
 		}
-		return true;
+		return SUCCESS;
 	}
 
 	template <size_t N>

@@ -2,6 +2,7 @@
 #include "MainGame.h"
 #include "SceneManager.h"
 #include "InputManager.h"
+#include "ObjectManager.h"
 
 CMainGame::CMainGame() : m_bQuit(false)
 {}
@@ -47,4 +48,5 @@ void CMainGame::Release()
 {
 	CSceneManager::DestroyInstance();
 	CInputManager::DestroyInstance();
+	CObjectManager::DestroyInstance();
 }

@@ -154,6 +154,10 @@
     </ClCompile>
     <ClCompile Include="private\CreatePlayer.cpp" />
     <ClCompile Include="private\MainGame.cpp" />
+    <ClCompile Include="private\Menu.cpp" />
+    <ClCompile Include="private\Object.cpp" />
+    <ClCompile Include="private\ObjectManager.cpp" />
+    <ClCompile Include="private\Player.cpp" />
     <ClCompile Include="private\Scene.cpp" />
     <ClCompile Include="private\SceneManager.cpp" />
     <ClCompile Include="private\Title.cpp" />
@@ -167,6 +171,10 @@
     <ClInclude Include="public\CreatePlayer.h" />
     <ClInclude Include="public\InputManager.h" />
     <ClInclude Include="public\MainGame.h" />
+    <ClInclude Include="public\Menu.h" />
+    <ClInclude Include="public\Object.h" />
+    <ClInclude Include="public\ObjectManager.h" />
+    <ClInclude Include="public\Player.h" />
     <ClInclude Include="public\Scene.h" />
     <ClInclude Include="public\SceneManager.h" />
     <ClInclude Include="public\Title.h" />
