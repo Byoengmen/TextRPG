@@ -105,7 +105,9 @@
     <ClCompile Include="private\Monster.cpp">
       <Filter>02. Object\02. Monster</Filter>
     </ClCompile>
-    <ClCompile Include="private\Fight.cpp" />
+    <ClCompile Include="private\Fight.cpp">
+      <Filter>01. Scene\05. Fight</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -156,6 +158,8 @@
     <ClInclude Include="public\Monster.h">
       <Filter>02. Object\02. Monster</Filter>
     </ClInclude>
-    <ClInclude Include="public\Fight.h" />
+    <ClInclude Include="public\Fight.h">
+      <Filter>01. Scene\05. Fight</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
