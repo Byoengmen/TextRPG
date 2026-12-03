@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "Object.h"
 
+
 CObject::CObject() : m_bDead(false)
 {
 	memset(&m_tInfo, 0, sizeof(INFO));

@@ -7,6 +7,7 @@
 #include "Menu.h"
 #include "CreateMonster.h"
 #include "Fight.h"
+#include "ObjectManager.h"
 
 CSceneManager::CSceneManager() : m_eID(Scene_ID::END), m_pScene(nullptr)
 {
@@ -62,11 +63,13 @@ void CSceneManager::Initialize()
 void CSceneManager::Update()
 {
 	m_pScene->Update();
+	CObjectManager::GetInstance()->Update();
 }
 
 void CSceneManager::Render()
 {
 	m_pScene->Render();
+	CObjectManager::GetInstance()->Render();
 }
 
 void CSceneManager::Release()

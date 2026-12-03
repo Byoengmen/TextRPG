@@ -23,6 +23,8 @@ public:
 public:
 	void	AddObject(Object_ID eID, CObject* pObj);
 	std::list<CObject*>* GetList(Object_ID eID);
+	bool	Empty();
+
 };
 
   

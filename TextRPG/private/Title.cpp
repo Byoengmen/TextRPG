@@ -3,7 +3,7 @@
 #include "MainGame.h"
 #include "SceneManager.h"
 #include "InputManager.h"
-
+#include "ObjectManager.h"
 CTitle::CTitle()
 {
 }
@@ -45,6 +45,10 @@ void CTitle::Render()
 		switch (m_iInput)
 		{
 		case 1:
+			if (CObjectManager::GetInstance()->Empty() == false)
+			{
+				CObjectManager::GetInstance()->Release();
+			}
 			CSceneManager::GetInstance()->ChangeScene(Scene_ID::CREATEPLAYER);
 			return;
 

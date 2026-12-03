@@ -57,15 +57,7 @@ void CMenu::Render()
 			return;
 
 		case 2:
-			cout << "[system]Not Implemented\n";
-			system("pause > nul");
-			continue;
-
 		case 3:
-			cout << "[system]Not Implemented\n";
-			system("pause > nul");
-			continue;
-
 		case 4:
 			cout << "[system]Not Implemented\n";
 			system("pause > nul");

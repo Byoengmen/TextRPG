@@ -24,15 +24,28 @@ void CFight::Update()
 
 void CFight::Render()
 {
+	if (CObjectManager::GetInstance()->GetList(Object_ID::PLAYER)->empty() ||
+		CObjectManager::GetInstance()->GetList(Object_ID::MONSTER)->empty())
+	{
+		CSceneManager::GetInstance()->ChangeScene(Scene_ID::TITLE);
+		return;
+	}
+
 	CObject* pPlayer = CObjectManager::GetInstance()->GetList(Object_ID::PLAYER)->front();
 	CObject* pMonster = CObjectManager::GetInstance()->GetList(Object_ID::MONSTER)->front();
 
 	while (true)
 	{
-		if (pPlayer == nullptr ||
-			pMonster == nullptr)
+		
+		if (pPlayer->GetDead() == true)
 		{
 			CSceneManager::GetInstance()->ChangeScene(Scene_ID::TITLE);
+			return;
+		}
+		if (pMonster->GetDead() == true)
+		{
+			CSceneManager::GetInstance()->ChangeScene(Scene_ID::MENU);
+			static_cast<CPlayer*>(pPlayer)->AddKillCount();
 			return;
 		}
 		system("cls");
@@ -58,18 +71,11 @@ void CFight::Render()
 			CSceneManager::GetInstance()->ChangeScene(Scene_ID::MENU);
 			return;
 		case 1:
-			if (pPlayer->GetDead() == true)
-			{
-				CSceneManager::GetInstance()->ChangeScene(Scene_ID::TITLE);
-				return;
-			}
-			if (pMonster->GetDead() == true)
-			{
-				CSceneManager::GetInstance()->ChangeScene(Scene_ID::MENU);
-				return;
-			}
 			pPlayer->Attack(pMonster);
-			pMonster->Attack(pPlayer);
+			if (pMonster->GetDead() == false)
+			{
+				pMonster->Attack(pPlayer);
+			}
 			break;
 		default:
 			cout << "Please enter again.\n";

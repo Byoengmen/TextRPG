@@ -95,3 +95,8 @@ void CPlayer::SetClass(Job eClass)
 	m_eClass = eClass;
 }
 
+void CPlayer::AddKillCount()
+{
+	++m_iKillCount;
+}
+

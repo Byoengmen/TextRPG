@@ -25,5 +25,6 @@ public:
 
 public:
     void    SetClass(Job eClass);
+    void    AddKillCount();
 };
 

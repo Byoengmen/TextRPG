@@ -18,9 +18,20 @@ void CObjectManager::Update()
 {
 	for (int i = 0; i < ETOI(Object_ID::END); ++i)
 	{
-		for (auto& Object : m_ObjectList[i])
+		for (auto iter = m_ObjectList[i].begin();
+			iter != m_ObjectList[i].end();)
 		{
-			Object->Update();
+			int iResult = (*iter)->Update();
+			if (iResult == DEAD)
+			{
+				delete (*iter);
+				(*iter) = nullptr;
+				iter = m_ObjectList[i].erase(iter);
+			}
+			else
+			{
+				++iter;
+			}
 		}
 	}
 }
@@ -59,4 +70,16 @@ std::list<CObject*>* CObjectManager::GetList(Object_ID eID)
 		return nullptr;
 	}
 	return &m_ObjectList[ETOI(eID)];
+}
+
+bool CObjectManager::Empty()
+{
+	for (int i = 0; i < ETOI(Object_ID::END); ++i)
+	{
+		if (m_ObjectList[i].empty() == false)
+		{
+			return false;
+		}
+	}
+	return true;
 }

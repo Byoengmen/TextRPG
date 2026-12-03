@@ -25,8 +25,6 @@ void CCreateMonster::Update()
 
 void CCreateMonster::Render()
 {
-	CMonster::Difficulty eDiff{};
-
 	while (true)
 	{
 		system("cls");
@@ -39,24 +37,23 @@ void CCreateMonster::Render()
 		cout << "[2] Normal\n";
 		cout << "[3] Hard\n";
 		cout << "INPUT : ";
+
 		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ERORR_1)
 		{
-			if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ERORR_1)
-			{
-				cout << "Enter numbers only.\n";
-				system("pause > nul");
-				continue;
-			}
+			cout << "Enter numbers only.\n";
+			system("pause > nul");
+			continue;
 		}
+
 
 		switch (m_iInput)
 		{
 		case 1:
 		case 2:
 		case 3:
-			CObjectManager::GetInstance()->AddObject(Object_ID::MONSTER, 
+			CObjectManager::GetInstance()->AddObject(Object_ID::MONSTER,
 				CAbstractFactory<CMonster>::Create_Object(nullptr, Object_ID::MONSTER, m_iInput - 1)
-				);
+			);
 			CSceneManager::GetInstance()->ChangeScene(Scene_ID::FIGHT);
 			return;
 		default:
