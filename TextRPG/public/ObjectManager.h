@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Singleton.h"
 #include "Define.h"
 class CObject;
@@ -12,7 +12,7 @@ private:
 	virtual ~CObjectManager();
 
 private:
-	std::list<CObject*>		m_ObjectList[OBJ_END];
+	std::list<CObject*>		m_ObjectList[ETOI(Object_ID::END)];
 
 public:
 	void	Initialize();

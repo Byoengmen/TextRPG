@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Menu.h"
 #include "ObjectManager.h"
 #include "Object.h"
@@ -26,7 +26,7 @@ void CMenu::Render()
 	while (true)
 	{
 		system("cls");
-		CObjectManager::GetInstance()->GetList(OBJ_PLAYER)->front()->ShowInfo();
+		CObjectManager::GetInstance()->GetList(Object_ID::PLAYER)->front()->ShowInfo();
 
 		cout << '\n';
 		cout << "[1] Go to Dungeon\n";
@@ -44,11 +44,17 @@ void CMenu::Render()
 		switch (m_iInput)
 		{
 		case 0:
-			CSceneManager::GetInstance()->ChangeScene(SC_TITLE);
+			CSceneManager::GetInstance()->ChangeScene(Scene_ID::TITLE);
 			return;
 
 		case 1:
-			break;
+			if (CObjectManager::GetInstance()->GetList(Object_ID::MONSTER)->empty())
+			{
+				CSceneManager::GetInstance()->ChangeScene(Scene_ID::CREATEMONSTER);
+				return;
+			}
+			CSceneManager::GetInstance()->ChangeScene(Scene_ID::FIGHT);
+			return;
 
 		case 2:
 			cout << "[system]Not Implemented\n";

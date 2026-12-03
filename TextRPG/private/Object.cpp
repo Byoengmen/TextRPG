@@ -1,7 +1,7 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "Object.h"
 
-CObject::CObject()
+CObject::CObject() : m_bDead(false)
 {
 	memset(&m_tInfo, 0, sizeof(INFO));
 }
@@ -9,6 +9,11 @@ CObject::CObject()
 const INFO* const CObject::GetInfo()
 {
 	return &m_tInfo;
+}
+
+bool CObject::GetDead()
+{
+	return m_bDead;
 }
 
 void CObject::SetName(char* pName)
@@ -24,4 +29,13 @@ void CObject::Attack(CObject* pTarget)
 void CObject::SetDamage(float fAtk)
 {
 	m_tInfo.fHp -= fAtk;
+	if (0 >= m_tInfo.fHp)
+	{
+		SetDead();
+	}
+}
+
+void CObject::SetDead()
+{
+	m_bDead = true;
 }

@@ -2,32 +2,37 @@
 
 #define		PURE	= 0
 
+#define		ETOI(_Enum) static_cast<int>(_Enum)
 enum RESULT
 {
 	SUCCESS,
 	ERORR_1,
 	ERORR_2,
 	ERORR_3,
+
+	NOEVENT,
+	DEAD,
+
 };
 
-enum Scene_ID
+enum class Scene_ID
 {
-	SC_TITLE,
-	SC_CREATEPLAYER,
-	SC_MENU,
-	SC_CREATEMONSTER,
-	SC_FIGHT,
-	SC_SHOP,
+	TITLE,
+	CREATEPLAYER,
+	MENU,
+	CREATEMONSTER,
+	FIGHT,
+	SHOP,
 
-	SC_END
+	END
 };
 
-enum Object_ID
+enum class Object_ID
 {
-	OBJ_PLAYER,
-	OBJ_MONSTER,
+	PLAYER,
+	MONSTER,
 
-	OBJ_END
+	END
 };
 
 typedef struct tagINFO

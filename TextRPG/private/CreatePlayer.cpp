@@ -1,4 +1,4 @@
-#include "pch.h"
+ï»¿#include "pch.h"
 #include "CreatePlayer.h"
 #include "InputManager.h"
 #include "AbstractFactory.h"
@@ -28,17 +28,17 @@ void CCreatePlayer::Render()
 	while (true)
 	{
 		system("cls");
-		cout << "¦£¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¤\n";
-		cout << "¦¢ Create Player¦¢\n";
-		cout << "¦¦¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¡¦¥\n\n";
+		cout << "â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”\n";
+		cout << "â”‚ Create Player â”‚\n";
+		cout << "â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜\n\n";
 
-		cout << "Please enter your name.\n";
+		cout << "Enter your name.\n";
 		cout << "INPUT : ";
 		int	iResult = CInputManager::GetInstance()->TryInputStr(szName);
 		switch (iResult)
 		{
 		case SUCCESS:
-			cout << "Please select your class.\n";
+			cout << "Select your class.\n";
 			cout << "[1] WARRIOR\n";
 			cout << "[2] MAGE\n";
 			cout << "[3] ROGUE\n\n";
@@ -70,9 +70,9 @@ void CCreatePlayer::Render()
 				continue;
 			}
 			CObjectManager::GetInstance()->AddObject(
-				OBJ_PLAYER,
-				CAbstractFactory<CPlayer>::Create_Object(szName, eClass));
-			CSceneManager::GetInstance()->ChangeScene(SC_MENU);
+				Object_ID::PLAYER,
+				CAbstractFactory<CPlayer>::Create_Object(szName, Object_ID::PLAYER, eClass));
+			CSceneManager::GetInstance()->ChangeScene(Scene_ID::MENU);
 			return;
 
 		case ERORR_1:

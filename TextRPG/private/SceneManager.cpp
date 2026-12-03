@@ -5,8 +5,10 @@
 #include "Title.h"
 #include "CreatePlayer.h"
 #include "Menu.h"
+#include "CreateMonster.h"
+#include "Fight.h"
 
-CSceneManager::CSceneManager() : m_eID(SC_END), m_pScene(nullptr)
+CSceneManager::CSceneManager() : m_eID(Scene_ID::END), m_pScene(nullptr)
 {
 }
 
@@ -17,9 +19,9 @@ CSceneManager::~CSceneManager()
 
 void CSceneManager::Initialize()
 {
-	if (m_eID == SC_END)
+	if (m_eID == Scene_ID::END)
 	{
-		m_eID = SC_TITLE;
+		m_eID = Scene_ID::TITLE;
 	}
 	if (m_pScene != nullptr)
 	{
@@ -28,27 +30,27 @@ void CSceneManager::Initialize()
 
 	switch (m_eID)
 	{
-	case SC_TITLE:
+	case Scene_ID::TITLE:
 		m_pScene = CAbstractFactory<CTitle>::Create_Scene();
 		break;
 
-	case SC_CREATEPLAYER:
+	case Scene_ID::CREATEPLAYER:
 		m_pScene = CAbstractFactory<CCreatePlayer>::Create_Scene();
 		break;
 
-	case SC_MENU:
+	case Scene_ID::MENU:
 		m_pScene = CAbstractFactory<CMenu>::Create_Scene();
 		break;
 
-	case SC_CREATEMONSTER:
-		//m_pScene = CAbstractFactory<CCreateMonster>::Create_Scene();
+	case Scene_ID::CREATEMONSTER:
+		m_pScene = CAbstractFactory<CCreateMonster>::Create_Scene();
 		break;
 
-	case SC_FIGHT:
-		//m_pScene = CAbstractFactory<CFight>::Create_Scene();
+	case Scene_ID::FIGHT:
+		m_pScene = CAbstractFactory<CFight>::Create_Scene();
 		break;
 
-	case SC_SHOP:
+	case Scene_ID::SHOP:
 		//m_pScene = CAbstractFactory<CShop>::Create_Scene();
 		break;
 

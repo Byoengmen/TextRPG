@@ -27,9 +27,9 @@ void CTitle::Render()
 	{
 		system("cls");
 
-		cout << "┌─────────┐\n";
-		cout << "│ Text RPG│\n";
-		cout << "└─────────┘\n\n";
+		cout << "┌──────────┐\n";
+		cout << "│ Text RPG │\n";
+		cout << "└──────────┘\n\n";
 		cout << "[1] New Game\n";
 		cout << "[2] Load Game\n";
 		cout << "[3] Exit\n\n";
@@ -45,7 +45,7 @@ void CTitle::Render()
 		switch (m_iInput)
 		{
 		case 1:
-			CSceneManager::GetInstance()->ChangeScene(SC_CREATEPLAYER);
+			CSceneManager::GetInstance()->ChangeScene(Scene_ID::CREATEPLAYER);
 			return;
 
 		case 2:

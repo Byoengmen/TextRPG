@@ -58,6 +58,12 @@
     <Filter Include="01. Scene\03. Menu">
       <UniqueIdentifier>{b74719fe-4cac-4ae9-90a2-c1ae290a9a11}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01. Scene\04. CreateMonster">
+      <UniqueIdentifier>{3ead4e5f-a118-46dc-85bd-40e7724e0591}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01. Scene\05. Fight">
+      <UniqueIdentifier>{fab307d5-cdd7-46d0-8427-74e2c5ea76dd}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TextRPG.cpp">
@@ -93,6 +99,13 @@
     <ClCompile Include="private\Menu.cpp">
       <Filter>01. Scene\03. Menu</Filter>
     </ClCompile>
+    <ClCompile Include="private\CreateMonster.cpp">
+      <Filter>01. Scene\04. CreateMonster</Filter>
+    </ClCompile>
+    <ClCompile Include="private\Monster.cpp">
+      <Filter>02. Object\02. Monster</Filter>
+    </ClCompile>
+    <ClCompile Include="private\Fight.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -137,5 +150,12 @@
     <ClInclude Include="public\Menu.h">
       <Filter>01. Scene\03. Menu</Filter>
     </ClInclude>
+    <ClInclude Include="public\CreateMonster.h">
+      <Filter>01. Scene\04. CreateMonster</Filter>
+    </ClInclude>
+    <ClInclude Include="public\Monster.h">
+      <Filter>02. Object\02. Monster</Filter>
+    </ClInclude>
+    <ClInclude Include="public\Fight.h" />
   </ItemGroup>
 </Project>
