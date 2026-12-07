@@ -131,9 +131,6 @@
     <ClInclude Include="private\AbstractFactory.h">
       <Filter>97. Design\02. AbstractFactory</Filter>
     </ClInclude>
-    <ClInclude Include="private\Singleton.h">
-      <Filter>97. Design\00. Singleton</Filter>
-    </ClInclude>
     <ClInclude Include="public\InputManager.h">
       <Filter>97. Design\01. Manager\03. InputManager</Filter>
     </ClInclude>
@@ -160,6 +157,9 @@
     </ClInclude>
     <ClInclude Include="public\Fight.h">
       <Filter>01. Scene\05. Fight</Filter>
+    </ClInclude>
+    <ClInclude Include="public\Singleton.h">
+      <Filter>97. Design\00. Singleton</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

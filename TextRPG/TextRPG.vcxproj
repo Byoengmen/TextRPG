@@ -171,7 +171,6 @@
     <ClInclude Include="Define.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="private\AbstractFactory.h" />
-    <ClInclude Include="private\Singleton.h" />
     <ClInclude Include="public\CreateMonster.h" />
     <ClInclude Include="public\CreatePlayer.h" />
     <ClInclude Include="public\Fight.h" />
@@ -184,6 +183,7 @@
     <ClInclude Include="public\Player.h" />
     <ClInclude Include="public\Scene.h" />
     <ClInclude Include="public\SceneManager.h" />
+    <ClInclude Include="public\Singleton.h" />
     <ClInclude Include="public\Title.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

@@ -4,7 +4,7 @@ class CPlayer :
     public CObject
 {
 public:
-    enum Job { WARRIOR, MAGE, ROGUE, END};
+    enum Job { WARRIOR = 1, MAGE, ROGUE, END};
 public:
     CPlayer();
     virtual ~CPlayer();

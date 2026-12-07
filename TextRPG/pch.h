@@ -9,11 +9,13 @@ using std::cin;
 #include <string>
 #include <list>
 #include <algorithm>
+#include <stdio.h>
+#include <Windows.h>
+#include <stdlib.h>
+#include <crtdbg.h>
 
 #ifdef _DEBUG
 #define _CRTDBG_MAP_ALLOC
-#include <stdlib.h>
-#include <crtdbg.h>
 
 #ifndef DBG_NEW
 

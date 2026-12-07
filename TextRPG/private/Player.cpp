@@ -48,7 +48,7 @@ int CPlayer::Update()
 {
 	if (m_bDead)
 	{
-		return DEAD;
+		return ETOI(RESULT::DEAD);
 	}
 
 	if (m_iKillCount == m_iGoalKillCount)
@@ -62,7 +62,7 @@ int CPlayer::Update()
 		m_tInfo.fHp			= m_tInfo.fMaxHp;
 	}
 
-	return NOEVENT;
+	return ETOI(RESULT::NOEVENT);
 }
 
 void CPlayer::Render()

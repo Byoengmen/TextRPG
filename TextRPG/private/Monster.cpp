@@ -55,10 +55,10 @@ int CMonster::Update()
 {
 	if (m_bDead)
 	{
-		return DEAD;
+		return ETOI(RESULT::DEAD);
 	}
 
-	return NOEVENT;
+	return ETOI(RESULT::NOEVENT);
 }
 
 void CMonster::Render()

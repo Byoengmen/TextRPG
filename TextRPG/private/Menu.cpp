@@ -26,6 +26,9 @@ void CMenu::Render()
 	while (true)
 	{
 		system("cls");
+		// 플레이어 생성 후에만 Menu에 진입할 수 있음으로 안전.
+		// 플레이어는 하나만 존재하기때문에 front()도 안전.
+		// 플레이어의 스텟을 출력하는 함수. 
 		CObjectManager::GetInstance()->GetList(Object_ID::PLAYER)->front()->ShowInfo();
 
 		cout << '\n';
@@ -35,7 +38,7 @@ void CMenu::Render()
 		cout << "[4] Save\n";
 		cout << "[0] Return to Title\n\n";
 		cout << "INPUT : ";
-		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ERORR_1)
+		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ETOI(RESULT::ERORR_1))
 		{
 			cout << "Enter numbers only.\n";
 			system("pause > nul");
@@ -48,11 +51,13 @@ void CMenu::Render()
 			return;
 
 		case 1:
+			// 전투 시작 전 몬스터가 없다면 몬스터 생성신으로 이동.
 			if (CObjectManager::GetInstance()->GetList(Object_ID::MONSTER)->empty())
 			{
 				CSceneManager::GetInstance()->ChangeScene(Scene_ID::CREATEMONSTER);
 				return;
 			}
+			// 몬스터 이미 존재할 경우 바로 전투 씬으로 이동.
 			CSceneManager::GetInstance()->ChangeScene(Scene_ID::FIGHT);
 			return;
 

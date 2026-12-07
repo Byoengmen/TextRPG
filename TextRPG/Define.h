@@ -3,7 +3,7 @@
 #define		PURE	= 0
 
 #define		ETOI(_Enum) static_cast<int>(_Enum)
-enum RESULT
+enum class RESULT
 {
 	SUCCESS,
 	ERORR_1,

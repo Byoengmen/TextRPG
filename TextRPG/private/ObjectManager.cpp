@@ -22,7 +22,7 @@ void CObjectManager::Update()
 			iter != m_ObjectList[i].end();)
 		{
 			int iResult = (*iter)->Update();
-			if (iResult == DEAD)
+			if (iResult == ETOI(RESULT::DEAD))
 			{
 				delete (*iter);
 				(*iter) = nullptr;

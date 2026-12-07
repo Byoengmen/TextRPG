@@ -4,7 +4,7 @@ class CMonster :
     public CObject
 {
 public:
-    enum Difficulty{ EASY, NORMAL, HARD, END};
+    enum Difficulty{ EASY = 1, NORMAL, HARD, END};
 
 public:
     CMonster();

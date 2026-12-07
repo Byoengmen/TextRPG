@@ -35,7 +35,7 @@ void CTitle::Render()
 		cout << "[3] Exit\n\n";
 
 		cout << "INPUT : ";
-		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ERORR_1)
+		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ETOI(RESULT::ERORR_1))
 		{
 			cout << "Enter numbers only.\n";
 			system("pause > nul");
@@ -45,20 +45,22 @@ void CTitle::Render()
 		switch (m_iInput)
 		{
 		case 1:
+			// New Game에서 플레이어 클래스 생성 전 Object매니저에서 Empty검사로 플레이어가 존재하는지 검사. 
 			if (CObjectManager::GetInstance()->Empty() == false)
 			{
+				// 플레이어가 존재했다면 삭제 후 생성 진행.
 				CObjectManager::GetInstance()->Release();
 			}
 			CSceneManager::GetInstance()->ChangeScene(Scene_ID::CREATEPLAYER);
 			return;
 
 		case 2:
-			// 저장파일 읽고
-			// true -> 불러오고 SC_MENU
-			// false -> continue.
+			cout << "[system]Not Implemented\n";
+			system("pause > nul");
 			break;
 
 		case 3:
+			// 게임 Exit 선택시 바로 CMainGame::m_bQuit를 true로 변경. 다음 프레임에서 게임 종료됨.
 			CMainGame::GetInstance()->Quit();
 			return;
 

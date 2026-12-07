@@ -22,6 +22,7 @@ void CCreatePlayer::Update()
 
 void CCreatePlayer::Render()
 {
+	// 이름 임시 버퍼
 	char szName[32]{};
 	CPlayer::Job eClass{};
 
@@ -37,19 +38,20 @@ void CCreatePlayer::Render()
 		int	iResult = CInputManager::GetInstance()->TryInputStr(szName);
 		switch (iResult)
 		{
-		case SUCCESS:
+			// 유효한 값의 이름이였을 경우.
+		case ETOI(RESULT::SUCCESS):
 			cout << "Select your class.\n";
 			cout << "[1] WARRIOR\n";
 			cout << "[2] MAGE\n";
 			cout << "[3] ROGUE\n\n";
 			cout << "INPUT : ";
-			if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ERORR_1)
+			if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ETOI(RESULT::ERORR_1))
 			{
 				cout << "Enter numbers only.\n";
 				system("pause > nul");
 				continue;
 			}
-
+			// 유효한 값의 숫자 입력이였을 경우. 
 			switch (m_iInput)
 			{
 			case 1:
@@ -69,23 +71,25 @@ void CCreatePlayer::Render()
 				system("pause > nul");
 				continue;
 			}
+			// ObjectManager의 STL 컨테이너 list에 Object포인터로 할당.
+			// 오브젝트 역시 추상 팩토리로 생성 템플릿을 규격화함.
 			CObjectManager::GetInstance()->AddObject(
 				Object_ID::PLAYER,
 				CAbstractFactory<CPlayer>::Create_Object(szName, Object_ID::PLAYER, eClass));
 			CSceneManager::GetInstance()->ChangeScene(Scene_ID::MENU);
 			return;
 
-		case ERORR_1:
+		case ETOI(RESULT::ERORR_1):
 			cout << "The name is too long.\n";
 			system("pause > nul");
 			continue;
 
-		case ERORR_2:
+		case ETOI(RESULT::ERORR_2):
 			cout << "Please enter English only.\n";
 			system("pause > nul");
 			continue;
 
-		case ERORR_3:
+		case ETOI(RESULT::ERORR_3):
 			cout << "Please enter again.\n";
 			system("pause > nul");
 			continue;

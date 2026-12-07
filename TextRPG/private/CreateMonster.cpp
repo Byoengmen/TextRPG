@@ -38,7 +38,7 @@ void CCreateMonster::Render()
 		cout << "[3] Hard\n";
 		cout << "INPUT : ";
 
-		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ERORR_1)
+		if (CInputManager::GetInstance()->TryInputNum(m_iInput) == ETOI(RESULT::ERORR_1))
 		{
 			cout << "Enter numbers only.\n";
 			system("pause > nul");
@@ -52,7 +52,7 @@ void CCreateMonster::Render()
 		case 2:
 		case 3:
 			CObjectManager::GetInstance()->AddObject(Object_ID::MONSTER,
-				CAbstractFactory<CMonster>::Create_Object(nullptr, Object_ID::MONSTER, m_iInput - 1)
+				CAbstractFactory<CMonster>::Create_Object(nullptr, Object_ID::MONSTER, m_iInput)
 			);
 			CSceneManager::GetInstance()->ChangeScene(Scene_ID::FIGHT);
 			return;
